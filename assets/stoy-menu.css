@@ -319,6 +319,7 @@ a.stoy-desktop-image {
   transition: transform 0.35s ease, visibility 0.35s ease;
   transform: translateX(0);
   box-sizing: border-box;
+  padding-bottom: 50px;
 }
 
 /* Open first-level submenu */

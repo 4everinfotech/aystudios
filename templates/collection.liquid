@@ -44,18 +44,18 @@
         </div>
       </div>
       <div class="row no-gutters">
-      {% assign counter = 1 %}
-      {% assign desktop_count = 7 %}
-      {% assign desktop_count_plus = 8 %}
-      {% assign desktop_times = 2 %}
-      {% assign mobile_times = 2 %}
-      {% assign mobile_count = 5 %}
-      {% for product in collection.products %}
-        {% for option in product.options %}
-          {% if option == 'Color' %}
-            {% assign index = forloop.index0 %}
-            {% assign colorlist = '' %}
-            {% assign color = '' %}
+        {% assign counter = 1 %}
+        {% assign desktop_count = 7 %}
+        {% assign desktop_count_plus = 8 %}
+        {% assign desktop_times = 2 %}
+        {% assign mobile_times = 2 %}
+        {% assign mobile_count = 5 %}
+        {% for product in collection.products %}
+          {% for option in product.options %}
+            {% if option == 'Color' %}
+              {% assign index = forloop.index0 %}
+              {% assign colorlist = '' %}
+              {% assign color = '' %}
               {% for variant in product.variants %}
                 {% capture color %}
                 {{ variant.options[index] }}
@@ -112,27 +112,27 @@
                           {% if discount_percentage  > 0 %}
                             <span class="new_style percent-count">SALE</span>
                           {% endif %}
-                        <img width="446" height="463"  src="{{ variant | img_url: '150x' }}" 
-                        data-sizes="auto" 
-                        data-src="{{ variant | img_url: '800x' }} 800w,
-                        {{ variant | img_url: '600x' }} 600w,
-                        {{ variant | img_url: '420x' }} 420w,
-                        {{ variant | img_url: '300x' }} 300w" 
-                        alt="{{ variant.image.alt | escape }}" 
-                        class="img-fluid w-100 lazyload">
-                        {% for image in product.images %}
-                        {% assign model_image = variant.image.alt | append: " - Model" %}
-                          {% if model_image == image.alt %}
-                            <img width="446" height="463" src="{{image | img_url: '1x'}}" 
-                            data-sizes="auto" 
-                            data-src="{{ image | img_url: '800x' }} 800w,
-                            {{ image | img_url: '600x' }} 600w,
-                            {{ image | img_url: '420x' }} 420w,
-                            {{ image | img_url: '300x' }} 300w" 
-                            alt="{{ image.alt | escape }}" 
-                            class="hidden img-fluid w-100 lazyload hide1">
-                          {% endif %}
-                        {% endfor %}
+                          <img width="446" height="463"  src="{{ variant | img_url: '150x' }}" 
+                          data-sizes="auto" 
+                          data-src="{{ variant | img_url: '800x' }} 800w,
+                          {{ variant | img_url: '600x' }} 600w,
+                          {{ variant | img_url: '420x' }} 420w,
+                          {{ variant | img_url: '300x' }} 300w" 
+                          alt="{{ variant.image.alt | escape }}" 
+                          class="img-fluid w-100 lazyload">
+                          {% for image in product.images %}
+                          {% assign model_image = variant.image.alt | append: " - Model" %}
+                            {% if model_image == image.alt %}
+                              <img width="446" height="463" src="{{image | img_url: '1x'}}" 
+                              data-sizes="auto" 
+                              data-src="{{ image | img_url: '800x' }} 800w,
+                              {{ image | img_url: '600x' }} 600w,
+                              {{ image | img_url: '420x' }} 420w,
+                              {{ image | img_url: '300x' }} 300w" 
+                              alt="{{ image.alt | escape }}" 
+                              class="hidden img-fluid w-100 lazyload hide1">
+                            {% endif %}
+                          {% endfor %}
                         </div>
                       </a>
                       <div class="row product_info1 d-flex justify-content-between hide1 no-gutters">
@@ -172,11 +172,11 @@
                       </div>
                     </div>
                   
-                  {% capture tempList %}
-                  {{colorlist | append: color | append: " " }}
-                  {% endcapture %}
-                  {% assign colorlist = tempList %}
-                  {% assign counter = counter | plus: 1 %}
+                    {% capture tempList %}
+                    {{colorlist | append: color | append: " " }}
+                    {% endcapture %}
+                    {% assign colorlist = tempList %}
+                    {% assign counter = counter | plus: 1 %}
                   {% endunless %}
                 {% endunless %}
               {% endfor %}
