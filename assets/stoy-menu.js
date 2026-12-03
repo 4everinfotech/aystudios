@@ -107,6 +107,66 @@
     resetMenu();
   });
 
+    /* Desktop mega menu scroll control */
+  var desktopMenuLocked = false;
+
+  function toggleDesktopMenuScroll(lock) {
+    if (desktopMenuLocked === lock) return;
+
+    desktopMenuLocked = lock;
+
+    document.documentElement.classList.toggle(
+      'stoy-scroll-locked',
+      lock
+    );
+
+    /* Handle fullPage.js scrolling */
+    if (
+      window.jQuery &&
+      typeof jQuery.fn.fullpage !== 'undefined' &&
+      document.documentElement.classList.contains('fp-enabled')
+    ) {
+      jQuery.fn.fullpage.setAllowScrolling(!lock);
+      jQuery.fn.fullpage.setKeyboardScrolling(!lock);
+    }
+  }
+
+  /* Initialize desktop mega menu scroll control */
+  document.addEventListener('DOMContentLoaded', function () {
+    var shopLink = document.querySelector('.shop_link');
+
+    if (!shopLink) return;
+
+    shopLink.addEventListener('mouseenter', function () {
+      if (window.innerWidth >= 992) {
+        toggleDesktopMenuScroll(true);
+      }
+    });
+
+    shopLink.addEventListener('mouseleave', function () {
+      toggleDesktopMenuScroll(false);
+    });
+
+    /* Restore scrolling when switching to mobile */
+    window.addEventListener('resize', function () {
+      toggleDesktopMenuScroll(
+        window.innerWidth >= 992 &&
+        shopLink.matches(':hover')
+      );
+    });
+  });
+  
+  /* Disable SHOP link navigation on desktop */
+  document.addEventListener('click', function (event) {
+    if (window.innerWidth < 992) return;
+
+    var shopLink = event.target.closest('.shop_link > a');
+
+    if (shopLink) {
+      event.preventDefault();
+    }
+  });
+
   /* Initialize */
   document.addEventListener('DOMContentLoaded', function () {
     resetMenu();

@@ -82,8 +82,7 @@
 }
 
 /* Show desktop mega menu on SHOP hover or keyboard focus */
-.shop_link:hover .stoy-desktop-menu-wrapper,
-.shop_link:focus-within .stoy-desktop-menu-wrapper {
+.shop_link:hover .stoy-desktop-menu-wrapper {
   opacity: 1;
   visibility: visible;
 }
@@ -419,6 +418,13 @@ button:focus {
   /* Keep the mega menu above the USP bar when open */
   .header-top:has(.shop_link:hover) {
     z-index: 12348;
+  }
+}
+/* Disable page scrolling when desktop mega menu is open */
+@media (min-width: 992px) {
+  html.stoy-scroll-locked,
+  html.stoy-scroll-locked body {
+    overflow: hidden !important;
   }
 }
 @media only screen and (max-width: 1400px) {
