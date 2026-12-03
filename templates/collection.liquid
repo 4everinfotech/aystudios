@@ -50,6 +50,11 @@
         {% assign desktop_times = 2 %}
         {% assign mobile_times = 2 %}
         {% assign mobile_count = 5 %}
+        {% assign sale_collection_handles = 'sale,sunglasses-sale,bags-sale' | split: ',' %}
+        {% assign is_sale_collection = false %}
+        {% if sale_collection_handles contains collection.handle %}
+          {% assign is_sale_collection = true %}
+        {% endif %}
         {% for product in collection.products %}
           {% for option in product.options %}
             {% if option == 'Color' %}
@@ -71,7 +76,7 @@
                   {% else %}
                     {% assign discount_percentage = 0 %}
                   {% endif %}
-                  {% unless collection.title == "Sale" and discount_percentage  <= 0 %}
+                  {% unless is_sale_collection and discount_percentage  <= 0 %}
                     {% assign desktop_column = 4 %}
                     {% assign mobile_column = 6 %}
                     {% assign desktop_count_old = desktop_count %}
@@ -105,12 +110,11 @@
                       {{mobile_count}} -->
                       <a href="{{ variant.url | within: collection }}">
                         <div class="reveal">
-                          {% if variant.metafields.product_variant_info.new_style == 1 %}
-                            {% comment %} <div class="new_style"><span>PRE-ORDER</span></div> {% endcomment %}
+                          {% if variant.metafields.custom.new_arrivals.value == true %}
                             <div class="new_style"><span>NEW</span></div>
                           {% endif %}
                           {% if discount_percentage  > 0 %}
-                            <span class="new_style percent-count">SALE</span>
+                            <span class="sale_style">SALE</span>
                           {% endif %}
                           <img width="446" height="463"  src="{{ variant | img_url: '150x' }}" 
                           data-sizes="auto" 

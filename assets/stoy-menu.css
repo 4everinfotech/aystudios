@@ -73,7 +73,7 @@
   width: 100%;
   height: 100vh;
   background: #fff;
-  z-index: 9999;
+  z-index: 12347;
   display: flex;
   opacity: 0;
   visibility: hidden;
@@ -93,7 +93,7 @@
   width: 45%;
   height: calc(100% - 50px);
   box-sizing: border-box;
-  padding: 50px 0px 50px 40px;
+  padding: 50px 0px 50px 50px;
   display: flex;
   flex-direction: column;
 }
@@ -172,7 +172,7 @@
   height: calc(100% - 50px);
   display: flex;
   box-sizing: border-box;
-  padding: 50px 40px 50px 0px;
+  padding: 50px 50px 50px 0px;
 }
 
 a.stoy-desktop-image {
@@ -415,6 +415,18 @@ button:focus {
 
   nav.main_menu {
     display: none !important;
+  }
+  /* Keep the mega menu above the USP bar when open */
+  .header-top:has(.shop_link:hover) {
+    z-index: 12348;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .stoy-desktop-menu-columns {
+    padding: 50px 0px 50px 40px;
+  }
+  .stoy-desktop-images {
+    padding: 50px 40px 50px 0px;
   }
 }
 
