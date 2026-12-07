@@ -1,6 +1,6 @@
 <nav class="search-bar">
-  <div class="row">
-    <div class="col">
+  <div class="row1">
+    <div class="col1">
       <div class="search-logo">
         <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 571.9 68.4" style="enable-background:new 0 0 571.9 68.4; width: auto; height: 14px;" xml:space="preserve">
           <style type="text/css">
@@ -27,12 +27,12 @@
         </svg>
       </div>
       <div class="search-close">
-        <img src="//cdn.shopify.com/s/files/1/0097/9252/0228/t/2/assets/search-close.png?4230" class="">
+        <img src="{{ 'search_close.png' | asset_url }}" class="">
       </div>
     </div>
   </div>
-  <div class="row">
-    <div class="col">
+  <div class="row1">
+    <div class="col1">
       <form action="/search" method="get" class="input-group cursor" role="search" name="searchform">
         <input type="hidden" name="type" value="product">
         <input type="search" name="q" id="search" value="{{ search.terms | escape }}" placeholder="{{ 'general.header.search_txt' | t }}" class="input-group-field" aria-label="Search">

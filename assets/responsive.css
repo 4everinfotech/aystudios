@@ -92,9 +92,9 @@
 	.adventure_txt p {
 		margin-top: 25px;
 	}
-	.search-bar form {
+	/* .search-bar form {
     padding: 20px 20px 50px;
-	}
+	} */
 	.premium_packing .no-gutters .dpr {
 		padding-right: 10px !important;
 	}
@@ -313,9 +313,9 @@
 	.search-bar {
 		width: 100%;
 	}
-	.open-searchbar~nav.search-bar {
+	/* .open-searchbar~nav.search-bar {
 		top: 0;
-	}
+	} */
 	nav.main_menu {
 		width: 100%;
 	}	

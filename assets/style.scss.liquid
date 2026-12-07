@@ -354,7 +354,7 @@ a {
 }
 a:hover {
   text-decoration: none !important;
-  color: #aaa;
+  color: #111111;
 }
 a img:hover {
   opacity: inherit;
@@ -394,6 +394,10 @@ li {
 .stuck .st0 {
   background: #000;
   fill: #000;
+}
+#search_icon img {
+  width: 16px;
+  height: 16px;
 }
 .header-top {
   padding: 15px 50px;
@@ -464,7 +468,8 @@ li {
     opacity: 1;
   }
 }
-.header-top.stuck {
+.header-top.stuck,
+.header-top.open-searchbar {
   background-color: #ffffff !important;
   border-bottom: 1px solid;
 }
@@ -626,10 +631,10 @@ nav.main_menu .social-media_header {
   padding: 20px;
 }
 .open-searchbar~nav.search-bar {
-  top: 0;
+  top: 51px;
 }
 .search-bar form {
-  padding: 10px 20px 50px;
+  padding: 20px 20px 20px;
 }
 .search-bar ul li {
   display: inline-block;
@@ -650,15 +655,15 @@ nav.main_menu .social-media_header {
 }
 .search-close {
   position: absolute;
-  top: 0;
+  top: 25px;
   right: 20px;
   cursor: pointer;
   z-index: 12345;
 }
-.search-close img {
+/* .search-close img {
   width: 16px;
   height: 16px;
-}
+} */
 .search-logo {
   position: absolute !important;
   z-index: 1234567;
