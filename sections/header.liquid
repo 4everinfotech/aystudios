@@ -73,12 +73,9 @@
               <a href="{{site_link}}">{{ lang_code }}</a>
             </span>
           </li>
-          <li class="hide1">
+          <li class="d-none d-md-inline-block hide1">
             <span class="search pr-3" OnClick="document.searchform.q.focus();">
-              <span id="search_icon" style="color : {{color_code}}">
-                <span class="d-none d-sm-inline-block">{{ 'general.header.search_txt' | t }}</span>
-                <span class="d-sm-none"><img src="{{ 'search_icon.svg' | asset_url }}" class=""></span>
-              </span>
+              <span id="search_icon" style="color : {{color_code}}">{{ 'general.header.search_txt' | t }}</span>
             </span>
           </li>
           {% comment %} {% include 'currency_switcher', color_code: color_code %} {% endcomment %}
