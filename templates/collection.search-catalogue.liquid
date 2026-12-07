@@ -8,6 +8,7 @@
         "id": {{ product.id | json }},
         "title": {{ product.title | json }},
         "type": {{ product.type | json }},
+        "search_keywords": {{ product.metafields.custom.search_keywords.value | json }},
         "url": {{ product.url | json }},
         "thumbnail": {{ product.featured_image | img_url: 'medium' | json }},
         "price": {{ product.price | money | json }},

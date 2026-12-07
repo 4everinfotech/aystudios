@@ -39,17 +39,23 @@ $(function() {
   }
 
   // Match every search word against product title or type.
-  function matchesSearch(product, searchWords) {
+function matchesSearch(product, searchWords) {
+  var keywords = product.search_keywords || [];
 
-    var searchableText = normalizeText(
-      product.title + ' ' + (product.type || '')
-    );
-
-    return searchWords.every(function(word) {
-      return searchableText.indexOf(word) !== -1;
-    });
-
+  if (Array.isArray(keywords)) {
+    keywords = keywords.join(' ');
   }
+
+  var searchableText = normalizeText(
+    product.title + ' ' +
+    (product.type || '') + ' ' +
+    keywords
+  );
+
+  return searchWords.every(function(word) {
+    return searchableText.indexOf(word) !== -1;
+  });
+}
 
   // Prepare individual colour variants.
   function getProductResults(product) {
