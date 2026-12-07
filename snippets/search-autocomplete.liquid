@@ -54,7 +54,7 @@ $(function() {
             $.each(data.results, function(index, item) {
               var link = $('<a></a>').attr('href', item.url);
               link.append('<div class="thumbnail"><img src="' + item.thumbnail + '" /></div>');
-              link.append('<div class="title">AY - ' + item.title + ' ' + item.price + '</div>');
+              link.append('<div class="title">' + item.title + ' ' + item.price + '</div>');
               link.wrap('<li></li>');
               resultsList.append(link.parent());
             });
@@ -88,10 +88,10 @@ $(function() {
   border-top: 1px solid {{ results_box_border_color }};
   overflow: hidden;
   padding: 40px 20px;
-  font-family: "MonumentRegular";
-  font-size: 12px;
-  letter-spacing: 1.08px;
-  line-height: 20px;
+  /* font-family: "MonumentRegular"; */
+  /* font-size: 12px; */
+  /* letter-spacing: 1.08px; */
+  /* line-height: 20px; */
 }
 .search-results li {
   display: block;
