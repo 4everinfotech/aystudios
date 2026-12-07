@@ -86,7 +86,8 @@ $(function() {
       usedColors.add(colorKey);
 
       results.push({
-        title: product.title + ' - ' + color,
+        title: product.title,
+        color: color,
         url: variant.url,
         thumbnail: variant.thumbnail,
         price: variant.price
@@ -206,6 +207,12 @@ $(function() {
               $('<div>', {
                 class: 'title',
                 text: item.title
+              }).appendTo(link);
+
+              // Product colour.
+              $('<div>', {
+                class: 'title',
+                text: item.color || '-'
               }).appendTo(link);
 
               // Product price.
