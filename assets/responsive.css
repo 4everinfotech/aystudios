@@ -316,6 +316,9 @@
 	/* .open-searchbar~nav.search-bar {
 		top: 0;
 	} */
+	.search-close {
+		right: 18px;
+	}
 	nav.main_menu {
 		width: 100%;
 	}	

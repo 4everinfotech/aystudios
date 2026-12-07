@@ -59,7 +59,8 @@
         "other": "{{ count }} resultat for \"{{ terms }}\""
       },
       "no_results_html": "Prøv et andet søgeord eller gå tilbage til <a href=\"\/\">hjemmesiden<\/a>.",
-      "See_all_results": "Se alle resultater"
+      "See_all_results": "Se alle resultater",
+      "results_heading": "Resultater"
     },
     "newsletter_form": {
       "newsletter_email": "Deltag i vores mailingliste",

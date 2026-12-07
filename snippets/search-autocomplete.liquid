@@ -22,7 +22,13 @@ $(function() {
     //var offSet = input.position().top + input.innerHeight();
     var offSet = $('.search-bar form').innerHeight();
 
-    $('<ul class="search-results"></ul>').css( { 'position': 'absolute', 'left': '0px', 'top': offSet, 'padding-left':paddingLeftRight, 'padding-right':paddingLeftRight  } ).appendTo($(this)).hide();
+    // $('<ul class="search-results"></ul>').css( { 'position': 'absolute', 'left': '0px', 'top': offSet, 'padding-left':paddingLeftRight, 'padding-right':paddingLeftRight  } ).appendTo($(this)).hide();
+
+    $('<ul class="search-results"></ul>').css({
+      'position': 'absolute',
+      'left': '0px',
+      'top': offSet
+    }).appendTo($(this)).hide();
 
     // Listening to keyup and change on the text field within these search forms.
     input.attr('autocomplete', 'off').bind('keyup change', function() {
@@ -44,9 +50,10 @@ $(function() {
         currentAjaxRequest = $.getJSON(searchURL + '&view=json', function(data) {
           // Reset results.
           resultsList.empty();
+          resultsList.append('<li class="search-results-heading">{{ "general.search.results_heading" | t }}</li>');
           // If we have no results.
           if(data.results_count == 0) {
-            resultsList.html('<li><span class="title">No results.</span></li>');
+            resultsList.append('<li><span class="title">No results.</span></li>');
             resultsList.fadeIn(200);
             //resultsList.hide();
           } else {
@@ -80,18 +87,26 @@ $(function() {
 <style>
 .search-results {
   z-index: 8889;
-  list-style-type: none;   
+  list-style-type: none;
   width: {{ results_box_width }};
   margin: 0;
-  padding: 0;
   background: {{ results_box_background_color }};
   border-top: 1px solid {{ results_box_border_color }};
-  overflow: hidden;
-  padding: 40px 20px;
-  /* font-family: "MonumentRegular"; */
-  /* font-size: 12px; */
-  /* letter-spacing: 1.08px; */
-  /* line-height: 20px; */
+  padding: 40px 35px;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 113px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.search-results li.search-results-heading {
+  width: 100%;
+  font-size: 18px;
+  font-weight: 500;
+  /* text-transform: uppercase; */
+  margin: 0 0 20px;
+  padding: 0 0 0 5px;
 }
 .search-results li {
   display: block;
@@ -112,14 +127,36 @@ $(function() {
 }
 .search-results .thumbnail {
   display: block;
-  width: 180px;
-  height: 180px;    
-  /* margin: 5px; */
+  width: 173px;
+  height: 173px;    
   padding: 0;
   text-align: center;
   overflow: hidden;
 }
 .search-results .thumbnail img{
   max-width: 100%;
-}  
+}
+.search-results {
+  text-align: left;
+  justify-content: flex-start;
+}
+.search-results li.search-results-heading {
+  text-align: left;
+  width: 100%;
+}
+.search-results li {
+  text-align: left;
+}
+.search-results .thumbnail {
+  text-align: left;
+}
+@media (max-width: 991px) {
+  .search-results {
+    padding: 40px 15px;
+  }
+  .search-results .thumbnail {
+    width: 170px;
+    height: 170px; 
+  }
+}
 </style>
