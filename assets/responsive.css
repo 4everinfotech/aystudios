@@ -52,7 +52,6 @@
 	a.total_price_wrapper {
 		position: absolute;
 		top: 15px; 
-		/* left: 0;  */
 		bottom: 15px; 
 		right: 25px;	
 		background: #000;
@@ -92,9 +91,6 @@
 	.adventure_txt p {
 		margin-top: 25px;
 	}
-	/* .search-bar form {
-    padding: 20px 20px 50px;
-	} */
 	.premium_packing .no-gutters .dpr {
 		padding-right: 10px !important;
 	}
@@ -110,7 +106,6 @@
 	}
 	.marquee p {
 		position: absolute;
-		/* width: 100%; */
 		text-align: center;
 		-moz-transform: translateX(100%);
 		-webkit-transform: translateX(100%);
@@ -313,12 +308,6 @@
 	.search-bar {
 		width: 100%;
 	}
-	/* .open-searchbar~nav.search-bar {
-		top: 0;
-	} */
-	.search-close {
-		right: 18px;
-	}
 	nav.main_menu {
 		width: 100%;
 	}	
@@ -358,7 +347,6 @@
 	}
 	.ml-6 {
 		margin-left: 0;
-		/* margin-top: 5rem; */
 	}
 	.contentWidth .index-1 {
 		margin-top: 10rem !important;
@@ -436,9 +424,6 @@
 	#pic {
     height: 200px;
 	}
-	/*nav li {
-		height: 35px;
-	}*/
 	.mw-310 {
 		max-width: 100% !important;
 	}
@@ -455,12 +440,6 @@
 		font-size: 26px !important;
 		line-height: normal !important;
 	}
-	/* .l-left svg .james {
-		display: none;
-	}
-	.l-left svg .ays {
-		display: block;
-	} */
 	.search-bar input {
 		text-align: center;
 	}
@@ -468,9 +447,6 @@
 	.shop1_imgr .btn-signup {
 		max-width: 100%;
 	}
-	/* .shop1_imgr {
-		margin: 15px 0 30px;
-	} */
 	.contentWidth {
 		width: calc(100% - 5px);
 	}
@@ -547,7 +523,6 @@
 	}
 	.footer { 
 		padding: 30px 20px 20px;
-		/* font-size: 15px; */
 	}
 	.pl-50 {
 		padding-left: 20px;
@@ -706,9 +681,6 @@
 	#openGeo .openGePopUp .openGeFix {
     padding: 0 20px;
 	}
-	/* .template-product #fullpage1 {
-		padding-top: 35px;
-	} */
 	.product_overview .product_info {
 		padding:  10px 10px 30px;
 	}
@@ -906,9 +878,6 @@
 	#store-locator #storemapper #storemapper-list {
     max-height: 300px;
 	}
-	/* .product-filter a {
-		padding-right: 11px;
-	} */
 	.tag_link {
 		padding: 4px 4px;
 		border: 1px solid #000;
@@ -966,7 +935,6 @@ and (orientation : portrait) {
 
     [class*="js-conveyor-"] ul li {
         width: 33.333%;
-        /* padding: 0 5px; */
     }
 
     [class*="js-conveyor-"] ul li:nth-child(1) {
