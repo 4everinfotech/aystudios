@@ -1,10 +1,12 @@
+{{ 'collection-filters.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collection-filters.js' | asset_url }}" defer></script>
 {% paginate collection.products by 100 %}
 <div id="fullpage1" class="product_overview">
   <section class="vertical-scrolling mx-auto contentWidth1">
     <div class="container-fluid h-100 px-0">
-      <div class="row pl-50 no-gutters">
-        <div class="col">
-          <p class="fs80 mb-5 1mlm-5">
+      <div class="row pl-50 no-gutters pr-50">
+        <div class="col-lg-5 mb-5">
+          <p class="fs60 mb-5 1mlm-5">
             {{ collection.title }}
             {% if request.host == "jamesay-dk.myshopify.com" or request.host == "aystudios.dk" %}
               {% if collection.title == "Alle" %} produkter {% endif %}
@@ -13,37 +15,106 @@
             {% endif %}
           </p>
         </div>
-      </div>
-      <div class="row pl-50 no-gutters pr-50">
-        
-        <div class="col-lg-6 mb-5">
+        <div class="col-lg-7 mb-5">
           {{collection.description}}
         </div>
-        <div class="product-filter col-lg-6 text-lg-right mb-5 justify-content-md-end d-flex">
-            {% for link in linklists.collections-filter.links %}
-                {% assign collection1 = link.object %}
-                
-                {% if collection1.title == collection.title %}
-                    <div class="active {{ collection1.title | handleize }} mb-4">
-                      {% if collection1.title == "Archive Sale" %}
-                        <a class="tag_link" href="{{ collection1.url }}">Sale</a>
-                      {% else %}
-                        <a class="tag_link" href="{{ collection1.url }}">{{ collection1.title }}</a>
-                      {% endif %}
-                    </div>
-                {% else %}
-                    <div class="{% if collection1.handle == 'sale' %}archive_sale_menu {% endif %}{{ collection1.title | handleize }} mb-4">
-                        {% if collection1.title == "Archive Sale" %}
-                          <a class="tag_link" href="{{ collection1.url }}">Sale</a>
-                        {% else %}
-                          <a class="tag_link" href="{{ collection1.url }}">{{ collection1.title }}</a>
-                        {% endif %}
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
       </div>
-      <div class="row no-gutters">
+
+      {% assign is_danish_store = false %}
+      {% if request.host == 'jamesay-dk.myshopify.com' or request.host == 'aystudios.dk' or request.host == 'www.aystudios.dk' %}
+        {% assign is_danish_store = true %}
+      {% endif %}
+
+      <!-- Collection filters -->
+      <div id="collection-filters"
+           class="collection-filters pl-50 pr-50"
+           data-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
+           data-language="{% if is_danish_store %}da{% else %}en{% endif %}"
+           hidden>
+
+        <div class="cf-controls">
+
+          <!-- In stock -->
+          <label class="cf-stock">
+            <span>
+              {% if is_danish_store %}
+                På lager
+              {% else %}
+                In stock
+              {% endif %}
+            </span>
+            <input type="checkbox" id="cf-in-stock">
+          </label>
+
+          <!-- Price filter -->
+          <details class="cf-dropdown">
+            <summary>
+              {% if is_danish_store %}
+                Pris
+              {% else %}
+                Price
+              {% endif %}
+              <span id="cf-price-count"></span>
+            </summary>
+
+            <div class="cf-dropdown-panel"
+                 id="cf-price-options">
+            </div>
+          </details>
+
+          <!-- Colour filter -->
+          <details class="cf-dropdown">
+            <summary>
+              {% if is_danish_store %}
+                Farve
+              {% else %}
+                Colour
+              {% endif %}
+              <span id="cf-color-count"></span>
+            </summary>
+
+            <div class="cf-dropdown-panel"
+                 id="cf-color-options">
+            </div>
+          </details>
+
+          <!-- Clear filters -->
+          <button type="button"
+                  id="cf-clear"
+                  class="cf-clear"
+                  hidden>
+            {% if is_danish_store %}
+              Nulstil filtre
+            {% else %}
+              Clear filters
+            {% endif %}
+          </button>
+
+        </div>
+
+        <!-- Results count -->
+        <div id="cf-results-count"
+             class="cf-results-count"
+             aria-live="polite">
+        </div>
+
+      </div>
+
+      <!-- No matching products -->
+      <div id="cf-no-results"
+           class="cf-no-results"
+           role="status"
+           hidden>
+        {% if is_danish_store %}
+          Ingen produkter matcher dine filtre.
+        {% else %}
+          No products match your filters.
+        {% endif %}
+      </div>
+
+      <div class="row no-gutters"
+           id="collection-product-grid">
+
         {% assign counter = 1 %}
         {% assign desktop_count = 7 %}
         {% assign desktop_count_plus = 8 %}
@@ -102,12 +173,14 @@
                     {% else %}
                       {% assign mobile_column = 6 %}
                     {% endif %}
-                    <div class="col-lg-{{desktop_column}} col-{{mobile_column}} border border-white product">
-                      <!-- {{counter}}
-                      {{desktop_count_old}}
-                      {{desktop_count_plus_old}} 
-                      {{counter}}
-                      {{mobile_count}} -->
+                    {% assign filter_price = variant.price | times: 1.25 | round %}
+
+                    <div class="col-lg-{{desktop_column}} col-{{mobile_column}} border border-white product"
+                        data-collection-item
+                        data-variant-id="{{ variant.id }}"
+                        data-color="{{ color | strip | escape }}"
+                        data-price="{{ filter_price }}"
+                        data-available="{{ variant.available }}">
                       <a href="{{ variant.url | within: collection }}">
                         <div class="reveal">
                           {% if variant.metafields.custom.new_arrivals.value == true %}
