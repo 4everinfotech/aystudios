@@ -1,41 +1,63 @@
 {{ 'collection-filters.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'collection-filters.js' | asset_url }}" defer></script>
+{% assign is_danish_store = false %}
+{% if request.host == 'jamesay-dk.myshopify.com' or request.host == 'aystudios.dk' or request.host == 'www.aystudios.dk' %}
+  {% assign is_danish_store = true %}
+{% endif %}
+
+{% assign current_sort = collection.sort_by | default: collection.default_sort_by %}
+
 {% paginate collection.products by 100 %}
 <div id="fullpage1" class="product_overview">
   <section class="vertical-scrolling mx-auto contentWidth1">
     <div class="container-fluid h-100 px-0">
-      <div class="row pl-50 no-gutters pr-50">
-        <div class="col-lg-5 mb-5">
-          <p class="fs60 mb-5 1mlm-5">
+
+      <!-- Collection heading and description -->
+
+      <div class="row pl-50 pr-50 no-gutters collection-intro">
+
+        <div class="col-lg-5 collection-heading">
+
+          <h1 class="collection-title">
             {{ collection.title }}
-            {% if request.host == "jamesay-dk.myshopify.com" or request.host == "aystudios.dk" %}
-              {% if collection.title == "Alle" %} produkter {% endif %}
+
+            {% if is_danish_store %}
+              {% if collection.title == 'Alle' %}
+                produkter
+              {% endif %}
             {% else %}
-              {% if collection.title == "All" %} products {% endif %}
+              {% if collection.title == 'All' %}
+                products
+              {% endif %}
             {% endif %}
-          </p>
+          </h1>
+
         </div>
-        <div class="col-lg-7 mb-5">
-          {{collection.description}}
+
+        <div class="col-lg-7 collection-description">
+          {{ collection.description }}
         </div>
+
       </div>
 
-      {% assign is_danish_store = false %}
-      {% if request.host == 'jamesay-dk.myshopify.com' or request.host == 'aystudios.dk' or request.host == 'www.aystudios.dk' %}
-        {% assign is_danish_store = true %}
-      {% endif %}
-
       <!-- Collection filters -->
+
       <div id="collection-filters"
            class="collection-filters pl-50 pr-50"
            data-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
            data-language="{% if is_danish_store %}da{% else %}en{% endif %}"
+           data-default-sort="{{ collection.default_sort_by | escape }}"
+           data-current-sort="{{ current_sort | escape }}"
            hidden>
+
+        <!-- Left side: Filters -->
 
         <div class="cf-controls">
 
           <!-- In stock -->
+
           <label class="cf-stock">
+
             <span>
               {% if is_danish_store %}
                 På lager
@@ -43,74 +65,167 @@
                 In stock
               {% endif %}
             </span>
+
             <input type="checkbox" id="cf-in-stock">
+
           </label>
 
           <!-- Price filter -->
+
           <details class="cf-dropdown">
+
             <summary>
               {% if is_danish_store %}
                 Pris
               {% else %}
                 Price
               {% endif %}
+
               <span id="cf-price-count"></span>
             </summary>
 
             <div class="cf-dropdown-panel"
                  id="cf-price-options">
             </div>
+
           </details>
 
           <!-- Colour filter -->
+
           <details class="cf-dropdown">
+
             <summary>
               {% if is_danish_store %}
                 Farve
               {% else %}
                 Colour
               {% endif %}
+
               <span id="cf-color-count"></span>
             </summary>
 
             <div class="cf-dropdown-panel"
                  id="cf-color-options">
             </div>
+
           </details>
 
           <!-- Clear filters -->
+
           <button type="button"
                   id="cf-clear"
                   class="cf-clear"
                   hidden>
+
             {% if is_danish_store %}
               Nulstil filtre
             {% else %}
               Clear filters
             {% endif %}
+
           </button>
 
         </div>
 
-        <!-- Results count -->
-        <div id="cf-results-count"
-             class="cf-results-count"
-             aria-live="polite">
+        <!-- Right side: Sorting and product count -->
+
+        <div class="cf-right">
+
+          <div class="cf-sort">
+
+            <label for="cf-sort-by">
+              {% if is_danish_store %}
+                Sortér efter
+              {% else %}
+                Sort by
+              {% endif %}
+            </label>
+
+            <div class="cf-select-wrapper">
+
+              <select id="cf-sort-by">
+
+                <option value="default">
+                  {% if is_danish_store %}
+                    Fremhævet
+                  {% else %}
+                    Featured
+                  {% endif %}
+                </option>
+
+                <option value="best-selling">
+                  {% if is_danish_store %}
+                    Bedst sælgende
+                  {% else %}
+                    Best selling
+                  {% endif %}
+                </option>
+
+                <option value="title-ascending">
+                  {% if is_danish_store %}
+                    Alfabetisk, A-Å
+                  {% else %}
+                    Alphabetically, A-Z
+                  {% endif %}
+                </option>
+
+                <option value="title-descending">
+                  {% if is_danish_store %}
+                    Alfabetisk, Å-A
+                  {% else %}
+                    Alphabetically, Z-A
+                  {% endif %}
+                </option>
+
+                <option value="price-ascending">
+                  {% if is_danish_store %}
+                    Pris, lav til høj
+                  {% else %}
+                    Price, low to high
+                  {% endif %}
+                </option>
+
+                <option value="price-descending">
+                  {% if is_danish_store %}
+                    Pris, høj til lav
+                  {% else %}
+                    Price, high to low
+                  {% endif %}
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <!-- Results count -->
+
+          <div id="cf-results-count"
+               class="cf-results-count"
+               aria-live="polite">
+          </div>
+
         </div>
 
       </div>
 
       <!-- No matching products -->
+
       <div id="cf-no-results"
            class="cf-no-results"
            role="status"
            hidden>
+
         {% if is_danish_store %}
           Ingen produkter matcher dine filtre.
         {% else %}
           No products match your filters.
         {% endif %}
+
       </div>
+
+      <!-- Product grid -->
 
       <div class="row no-gutters"
            id="collection-product-grid">
@@ -177,7 +292,9 @@
 
                     <div class="col-lg-{{desktop_column}} col-{{mobile_column}} border border-white product"
                         data-collection-item
+                        data-product-id="{{ product.id }}"
                         data-variant-id="{{ variant.id }}"
+                        data-title="{{ product.title | escape }}"
                         data-color="{{ color | strip | escape }}"
                         data-price="{{ filter_price }}"
                         data-available="{{ variant.available }}">
@@ -219,18 +336,6 @@
                             {% if variant.metafields.product_variant_info.acetate_color != blank %}
                               {{variant.metafields.product_variant_info.acetate_color}} <span class="hide">/ {{variant.metafields.product_variant_info.lense_color}}</span><br>
                             {% endif %}
-                            {% comment %} {{ 'general.label.delivery' | t }} :  {% endcomment %}
-                              {% comment %} {% if variant.metafields.product_variant_info.new_style == 1 %}
-                                PRE-ORDER
-                              {% else %}
-                                {% if variant.inventory_quantity == 0 %} 
-                                  {{ 'general.label.out_of_stock' | t }}
-                                {% else %}
-                                {{ 'general.label.in_stock' | t }}
-                              {% endif %} {% endcomment %}
-                              {% comment %} {{variant.metafields.product_variant_info.delivery}} {% endcomment %}
-                            {% comment %} {% endif %} {% endcomment %}
-                            {% comment %} <br> {% endcomment %}
                             {{ variant.price | times: 1.25 | money }}
                             {% if variant.compare_at_price  > 0 %}
                               <span class="compare_at_price">{{ variant.compare_at_price| times:1.25 | money }}</span> 
