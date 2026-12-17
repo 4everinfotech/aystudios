@@ -400,8 +400,8 @@
   }
 
   .product_overview .collection-description {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.35;
   }
 
   .collection-filters {
@@ -416,7 +416,9 @@
   .cf-right {
     gap: 15px;
   }
-
+  .cf-results-count {
+      align-self: flex-end;
+  }
 }
 
 
@@ -472,6 +474,7 @@
 
   .cf-results-count {
     font-size: 13px;
+    line-height: 1;
   }
 
 }
