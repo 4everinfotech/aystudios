@@ -112,17 +112,17 @@
 
           <!-- Clear filters -->
 
-          <button type="button"
-                  id="cf-clear"
-                  class="cf-clear"
-                  hidden>
-
+          <button
+            type="button"
+            id="cf-clear"
+            class="cf-clear"
+            aria-label="{% if is_danish_store %}Nulstil filtre{% else %}Clear filters{% endif %}"
+            hidden>
             {% if is_danish_store %}
-              Nulstil filtre
+              Nulstil
             {% else %}
-              Clear filters
+              Clear
             {% endif %}
-
           </button>
 
         </div>
