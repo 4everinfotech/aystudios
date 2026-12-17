@@ -112,11 +112,11 @@
                 {% if cart.total_discounts > 0 %}
                   <p>{{ 'cart.general.savings' | t }} {{ cart.total_discounts | money }}</p>
                 {% comment %} <div class="viabill-pricetag"
-    data-view="basket"
-    data-price="{{ cart.total_price | times: 1.25 | money }}"
-    data-language="da"
-    data-currency="dkk">
-</div> {% endcomment %}
+                      data-view="basket"
+                      data-price="{{ cart.total_price | times: 1.25 | money }}"
+                      data-language="da"
+                      data-currency="dkk">
+                  </div> {% endcomment %}
                 {% endif %}
               </div>             
               <div class="col-12 d-block d-md-none mb-4 no-gutter" style="border-bottom: 1px solid #dee2e6;">

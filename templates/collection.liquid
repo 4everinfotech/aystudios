@@ -378,12 +378,12 @@
   <section class="vertical-scrolling mx-auto h-100">
     <div class="container-fluid h-100 px-0">
       <div class="row pl-50 pr-50 no-gutters align-items-center h-100 mobile_min-vh-40 min-vh-100">
-        <div class="col-lg-10">
-          <a href="/blogs/stories"><h1 class="fs120">#FOLLOWTHESUN</h1></a>
+        <div class="col-12 follow_the_sun">
+          <a href="/pages/follow-the-sun"><img src="{{ 'follow-the-sun-ay-studios.png' | file_url }}" alt="Follow the Sun Logo" loading="lazy"></a>
         </div>
-        <div class="col-lg-2 text-right">
+        {% comment %} <div class="col-lg-2 text-right">
           <a href="/blogs/stories"><p class="mt-lg-5 pt-lg-5"><u>EXPLORE STORIES</u></p></a>
-        </div>
+        </div> {% endcomment %}
     </div>
   </section>
 </div> 
@@ -392,6 +392,10 @@
 {% endif %}
 {% endpaginate %}
 <style>
+    .follow_the_sun img{
+      max-width: 100%;
+      height: auto;
+    }
     {% assign width = '6px' %}
     {% assign height = '6px' %}
     .swatch { 

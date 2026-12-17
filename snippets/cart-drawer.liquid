@@ -8,7 +8,10 @@
       <div class="w-100 hc-mini-table">
         <div class="cart_top">
           {% for item in cart.items %}
-            <div class="row no-gutters mb-3">
+            <div
+              class="row no-gutters mb-3"
+              data-cart-variant-id="{{ item.variant.id }}"
+              data-cart-product-type="{{ item.product.type | escape }}">
               <div class="col-3 media">
                 {% if item.image != blank %}
                   <a href="{{ item.url | within: collections.all }}">
@@ -103,9 +106,19 @@
                 href="/cart"
                 class="d-block mt-4 w-100 continue-shopping black_btn"
                 title="{{ 'cart.general.buy_now' | t }}">{{ 'cart.general.buy_now' | t }}</a>
+              {% assign continue_shopping_url = 'cart.general.continue_shopping_link' | t %}
+
+              {% case cart.items.first.product.type %}
+                {% when 'Sunglasses' %}
+                  {% assign continue_shopping_url = 'cart.general.continue_shopping_sunglasses_link' | t %}
+                {% when 'Bags' %}
+                  {% assign continue_shopping_url = 'cart.general.continue_shopping_bags_link' | t %}
+              {% endcase %}
+
               <a
-                href="{{ 'cart.general.continue_shopping_link' | t }}"
+                href="{{ continue_shopping_url }}"
                 class="d-block mt-4 w-100 continue-shopping"
+                data-continue-shopping
                 title="{{ 'cart.general.continue_shopping' | t }}">{{ 'cart.general.continue_shopping' | t }}</a>
             </div>
           </div>
@@ -119,6 +132,7 @@
         <a
           href="{{ 'cart.general.continue_shopping_link' | t }}"
           class="d-block mt-5 w-100 continue-shopping"
+          data-continue-shopping
           title="{{ 'cart.general.continue_shopping' | t }}">{{ 'cart.general.continue_shopping' | t }}</a>
       </div>
       <div class="supports-no-cookies text-center m-5">
