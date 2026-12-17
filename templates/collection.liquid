@@ -368,17 +368,17 @@
       </div>
     </div>
   </section>
-  <section class="vertical-scrolling mx-auto h-100 mt-10">
+  {% comment %} <section class="vertical-scrolling mx-auto h-100 mt-10">
     <div class="container-fluid h-100 px-0">
       <div class="row1 pl-50 pr-50 no-gutters two_column">
         {{collection.metafields.collection.long_description}}
       </div>
     </div>
-  </section>  
+  </section>   {% endcomment %}
   <section class="vertical-scrolling mx-auto h-100">
     <div class="container-fluid h-100 px-0">
-      <div class="row pl-50 pr-50 no-gutters align-items-center h-100 mobile_min-vh-40 min-vh-100">
-        <div class="col-12 follow_the_sun">
+      <div class="row pl-50 pr-50 no-gutters align-items-center h-100 follow_the_sun min-vh-100">
+        <div class="col-12">
           <a href="/pages/follow-the-sun"><img src="{{ 'follow-the-sun-ay-studios.png' | file_url }}" alt="Follow the Sun Logo" loading="lazy"></a>
         </div>
         {% comment %} <div class="col-lg-2 text-right">
@@ -425,6 +425,12 @@
       line-height: 10px;
       white-space:nowrap;
       text-transform:uppercase;
+    }
+    
+    @media (max-width: 991px) {
+      .follow_the_sun.min-vh-100 {
+        min-height: 30vh !important;
+      }
     }
     @media (max-width: 767px) {
       .swatch label {
