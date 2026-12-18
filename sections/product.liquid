@@ -47,8 +47,8 @@
                   {% assign trustpilot_link = "https://dk.trustpilot.com/review/jamesay.com" %}
                 {% endif %}
                 <div class="row border-bottom1 pb-5 border-dark no-gutters">
-                  <div class="col-5 fs19 text-uppercase">{{ product.title }}<br />{{current_variant.metafields.product_variant_info.style_number}}<span class="trustpilot_link_in_product"><br /><a href="{{trustpilot_link}}" target="_blank"><img src="https://cdn.shopify.com/s/files/1/0224/6066/1824/files/trustpilot.jpg" alt="trustpilot" style="max-width: 120px;"></a></span></div>
-                  <div class="col-7 text-right fs19 data-price-wrapper" data-price-wrapper> <div class="money">
+                  <div class="col-6 fs19 text-uppercase">{{ product.title }}<br />{{current_variant.metafields.product_variant_info.style_number}}<span class="trustpilot_link_in_product"><br /><a href="{{trustpilot_link}}" target="_blank"><img src="https://cdn.shopify.com/s/files/1/0224/6066/1824/files/trustpilot.jpg" alt="trustpilot" style="max-width: 120px;"></a></span></div>
+                  <div class="col-6 text-right fs19 data-price-wrapper" data-price-wrapper> <div class="money">
                     <span data-product-price>
                       {% if current_variant.compare_at_price  > 0 %}
                         {% assign discount_percentage = current_variant.compare_at_price
@@ -345,9 +345,9 @@
   {% comment %} {% include 'followthesun', section_number:"followthesun" %} {% endcomment %}
   <div id="sticky-add-to-cart" class="sticky-add-to-cart">
     <span class="product-title">{{ product.title }} <span class="d-none d-lg-inline">/ {{current_variant.metafields.product_variant_info.style_number}}</span> <span class="selected_color1"><span></span></span></span>
-    <span>
+    <span class="sticky-cart-actions">
       <span data-product-price>
-        {% if current_variant.compare_at_price  > 0 %}
+        {% if current_variant.compare_at_price > current_variant.price %}
           {% assign discount_percentage = current_variant.compare_at_price
           | minus: current_variant.price
           | times: 100.0
@@ -355,8 +355,8 @@
           %}
           <span class="percent-count">{{ discount_percentage | round: 0 }}%</span>
         {% endif %}
-        {% if current_variant.compare_at_price  > 0 %}
-          <span class="compare_at_price">{{ current_variant.compare_at_price| times:1.25 | money }}</span> 
+        {% if current_variant.compare_at_price > current_variant.price %}
+          <span class="compare_at_price">{{ current_variant.compare_at_price| times:1.25 | money }}</span><br />
         {% endif %}
         {{ current_variant.price | times:1.25 | money }}
       </span>
@@ -552,23 +552,6 @@
 .swatch_area {
   padding: 20px 0 15px 0;
 }
-/* .sticky-add-to-cart {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: #fff;
-  z-index: 999999;
-    padding: 10px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transform: translateY(100%);
-  transition: transform 0.3s ease-in-out;
-  isolation: auto;
-  border-top: 1px solid;
-  will-change: transform;
-} */
 .sticky-add-to-cart {
   position: fixed;
   bottom: 0;
@@ -584,14 +567,9 @@
   transform: translateY(100%);
   border-top: 1px solid;
 }
-
 .sticky-add-to-cart.show {
   transform: translateY(0);
 }
-.sticky-add-to-cart.show {
-  transform: translateY(0);
-}
-
 .sticky-add-to-cart .product-title {
   padding-top: 2px;
   text-transform: uppercase;
@@ -608,6 +586,42 @@
   font-weight: normal;
   font-size: 16px;
   line-height: 1.35;
+}
+.sticky-add-to-cart .sticky-cart-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.sticky-add-to-cart [data-product-price] {
+  text-align: right;
+  white-space: nowrap;
+}
+.sticky-add-to-cart .percent-count,
+.sticky-add-to-cart .compare_at_price {
+  font-size: inherit;
+}
+@media (max-width: 767px) {
+  .sticky-add-to-cart {
+    gap: 10px;
+  }
+  .sticky-add-to-cart .product-title {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0;
+  }
+  .sticky-add-to-cart .sticky-cart-actions {
+    gap: 10px;
+  }
+  .sticky-add-to-cart .add-to-cart-button {
+    margin-left: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) {
+  .sticky-add-to-cart [data-product-price] br {
+    display: none;
+  }
 }
 @media (min-width: 768px) {
   body, html {

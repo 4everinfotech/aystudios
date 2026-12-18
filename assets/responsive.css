@@ -238,6 +238,9 @@
 	.header-top a.nav-hmenu {
 		left: 40px;
 	}
+	.product_overview {
+    padding-top: 120px;
+  }
 	.pl-50 {
 		padding-left: 40px;
 	}
@@ -607,9 +610,9 @@
 	.toggle-menu i {
 		width: 20px;
 	}
-	.product_overview { 
-		padding-top: 135px;
-	}
+	.product_overview {
+    padding-top: 100px;
+  }
 	.toggle-menu i:nth-child(1) {
     top: 2px;
 	}

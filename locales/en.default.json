@@ -190,6 +190,8 @@
       "buy_now": "Buy now",
       "continue_shopping": "Continue shopping",
       "continue_shopping_link": "/collections/all",
+      "continue_shopping_sunglasses_link": "/collections/sunglasses",
+      "continue_shopping_bags_link": "/collections/travelbags",
       "excl_vat": "excl. VAT",
       "incl_vat": "incl. VAT",
       "total_excl_vat": "Total excl. VAT",
